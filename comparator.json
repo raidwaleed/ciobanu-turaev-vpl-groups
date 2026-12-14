@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv2604_22375.isRegular_preimage_of_isVPLOver_of_not_isSymmetric",
+    "Arxiv2604_22375.isRegular_preimage_of_isVPL"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
