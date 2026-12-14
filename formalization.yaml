@@ -13,8 +13,9 @@ project:
     is regular (i.e., S is recognizable in G), and conjectured (Conjecture 1) that the same holds
     without the non-symmetry restriction—that every VPL^∀ subset of any group is recognizable.
     This repository proves the stronger general statement unconditionally (Language.IsVPLOver.isRegular_of_group_preimage):
-    for any surjective word-evaluation homomorphism α* → G and any VPA M over any partition of α
-    (symmetric or not), π⁻¹(S) is regular. When a return letter b₀ exists, pigeonhole on empty-stack
+    for any surjective word-evaluation homomorphism π : α* → G and any subset S ⊆ G, if a visibly
+    pushdown automaton M over any partition of α (symmetric or not) accepts exactly the full
+    preimage π⁻¹(S), then π⁻¹(S) is regular. When a return letter b₀ exists, pigeonhole on empty-stack
     reachable state subsets yields a uniform period L = (2^|σ|)! such that x · z ∈ S ↔ x · π(b₀)^L · z ∈ S
     for all x, z ∈ G; encoding each call letter c ↦ c · b₀^L preserves membership in π⁻¹(S) while
     forcing stack height 0 after every input letter, reducing acceptance to a finite-state DFA.
@@ -55,18 +56,16 @@ sources:
       full preimage π⁻¹(S) in any finitely generated group is regular (equivalently, every VPL^∀
       subset of a group is recognizable). Prior independent resolution outside Formal Conjectures
       has not been exhaustively surveyed.
-  - title: "Google DeepMind Formal Conjectures"
-    authors: ["The Formal Conjectures Authors"]
-    id: "https://github.com/google-deepmind/formal-conjectures"
-    type: "other"
-    location: "PR #10492 (FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean)"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10492"
     relationship: "adapts"
-    license: "Apache-2.0"
-    author_endorsement: "n/a"
     note: >-
-      The Lean statements and VPA/IsVPL definitions are adapted under Apache-2.0 from PR #10492 in
-      google-deepmind/formal-conjectures. Challenge.lean inlines the shared definitions using only
-      minimal Mathlib imports, while CiobanuTuraevVPLGroups/Defs.lean mirrors them for Solution.lean.
+      Adapts the Lean theorem statements and VPA/IsVPL definitions under Apache-2.0 from
+      google-deepmind/formal-conjectures PR #10492
+      (FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean). Challenge.lean inlines the
+      shared definitions using only minimal Mathlib imports, while CiobanuTuraevVPLGroups/Defs.lean
+      mirrors them for Solution.lean.
 
 status:
   scope: >-
