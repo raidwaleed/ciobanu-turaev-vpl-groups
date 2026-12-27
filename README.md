@@ -1,6 +1,6 @@
 # Regularity of Visibly Pushdown Full Preimages in Groups (Ciobanu–Turaev 2026, Conjecture 1 & Theorem 2)
 
-This standalone Lean 4 (`v4.36.0` / Mathlib) repository proves **Conjecture 1** and encompasses **Theorem 2** of Laura Ciobanu and Vladimir Turaev's preprint *Visibly pushdown languages in groups* ([arXiv:2604.22375](https://arxiv.org/abs/2604.22375), 2026), adapted from `google-deepmind/formal-conjectures` PR #10492.
+This standalone Lean 4 (`v4.36.0` / Mathlib) repository proves **Conjecture 1** and encompasses **Theorem 2** of Laura Ciobanu and Daniel Turaev's preprint *Visibly pushdown languages in groups* ([arXiv:2604.22375](https://arxiv.org/abs/2604.22375), 2026), adapted from `google-deepmind/formal-conjectures` PR #10492.
 
 ## Mathematical Context and Statements
 
@@ -22,7 +22,7 @@ This repository proves both statements in Lean 4:
 
 Conjecture 1 strictly strengthens Theorem 2 by removing the non-symmetry condition; in fact, our core theorem (`Language.IsVPLOver.isRegular_of_group_preimage`) proves that for *any* surjective word-evaluation map $\pi : \alpha^* \to G$ and *any* subset $S \subseteq G$, if a visibly pushdown automaton over *any* partition of $\alpha$ accepts **exactly** the full preimage $\pi^{-1}(S)$, then $\pi^{-1}(S)$ is regular—without requiring finiteness of $X$.
 
-*(Conjecture 1 was tagged `research open` in `google-deepmind/formal-conjectures` when PR #10492 was submitted; whether an independent resolution appeared elsewhere in the literature has not been exhaustively surveyed.)*
+*(Conjecture 1 was still tagged `research open` in `google-deepmind/formal-conjectures` when PR #10492 was submitted, but earlier public proofs already existed; see [below](#earlier-public-proofs-of-conjecture-1).)*
 
 ## Proof Strategy
 
@@ -36,10 +36,21 @@ Let $M$ be a nondeterministic VPA with finite state set $\sigma$ accepting $\pi^
      $$x \cdot z \in S \iff x \cdot \pi(b_0)^L \cdot z \in S \qquad (\forall x, z \in G).$$
    - **Zero-height encoding (`VPA.isRegular_of_encode_zero_height`):** Define the word homomorphism $\mathrm{enc} : \Sigma \to \Sigma^*$ sending every call letter $c$ to $c b_0^L$ (which pushes one symbol and pops $L \ge 1$ symbols, returning immediately to stack height $0$) and leaving internal and return letters unchanged. By the uniform insertion invariance, $\mathrm{enc}(w) \in \pi^{-1}(S) \iff w \in \pi^{-1}(S)$ for all $w \in \Sigma^*$. Because every encoded prefix ends at stack height $0$, subset construction over $\sigma$ tracking empty-stack reachability across $\mathrm{enc}(a)$ yields a finite-state DFA recognizing $\pi^{-1}(S)$.
 
+## Earlier public proofs of Conjecture 1
+
+This is not the first public proof of Conjecture 1. These were posted before PR #10492 was opened on 14 December 2026:
+
+- [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/5697c5af6a422ea6ded896ee2808414308178443/targets/ciobanu-2604.22375-conj1): written proof, commit dated 27 November 2026.
+- [Jac0xb/vpl-recognisable-conjecture-lean](https://github.com/Jac0xb/vpl-recognisable-conjecture-lean): Lean 4 proof, repository created 28 November 2026.
+- [the-omega-institute/trureturing#38055](https://github.com/the-omega-institute/trureturing/issues/38055): proof outline by ElonSG, opened 2 December 2026 and later updated to report a Lean check.
+- [lukeivers/visibly-pushdown-groups-lean4](https://github.com/lukeivers/visibly-pushdown-groups-lean4): Lean 4 proof of Conjecture 1 and Theorem 2, repository created 12 December 2026.
+
+This list comes from a search on 28 December 2026 and may be incomplete. The linked proofs were not rebuilt or audited here.
+
 ## Relationship to Upstream Sources & Review Status
 
 - **Upstream Lean repository (`google-deepmind/formal-conjectures`, Apache-2.0):** Statements and definitions are adapted from PR `#10492` (`FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean`), renaming `Arxiv.«2604.22375»` to `Arxiv2604_22375` for canonical ASCII comparator identifiers.
-- **Verification & review:** Both declarations are machine-checked by Lean 4 (`v4.36.0`) and `lake comparator` using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and were reviewed by the author (`Raidh Shaaz Waleed`). PR `#10492` passed automated CI in `google-deepmind/formal-conjectures` and is awaiting maintainer review.
+- **Verification & review:** Both declarations are machine-checked by Lean 4 (`v4.36.0`) and `lake comparator` using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and were reviewed by the author (`Raidh Shaaz Waleed`). PR `#10492` passed automated CI in `google-deepmind/formal-conjectures` and has an approving review, but is not merged (as of 28 December 2026).
 
 ## Build & Verify
 
